@@ -63,7 +63,7 @@ export function SceneBotanicalIntro() {
       .fromTo('.b-orn', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.25, stagger: 0.08 }, 0.2)
       .fromTo('.b-glasses', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.2 }, 0.35)
       .fromTo('.b-wash', { clipPath: 'circle(0% at 50% 62%)' }, { clipPath: 'circle(150% at 50% 62%)', duration: 0.4, ease: 'power1.in' }, 0.62);
-  }, { end: '+=130%' });
+  }, { end: '+=130%', hold: 0 });
   return (
     <section id="tg-scene-05" ref={root} className="tg-scene tg-paper">
       <div className="tg-stage" style={{ background: '#6F705A' }}>

@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import type { WeddingEvent } from '../../../data/weddingData';
 import weddingData from '../../../data/weddingData';
 import { gsap } from '../lib/gsap';
@@ -23,6 +23,24 @@ export default function EventScene({ event: ev, index }: { event: WeddingEvent; 
   const place = ev.venue || venue.name;
   const address = ev.address || (ev.venue ? '' : [venue.address, venue.city].filter(Boolean).join(', '));
   const maps = ev.mapsUrl || venue.mapsUrl;
+
+  // Keep the hero art between the title block and the details block on every viewport shape:
+  // publish their measured extents as --ht / --hb (px) on the stage; EventArt heroes use max(N%, var(--ht)).
+  useLayoutEffect(() => {
+    const sec = root.current;
+    const stage = sec?.querySelector<HTMLElement>('.rb-stage');
+    const head = sec?.querySelector<HTMLElement>('.rb-content');
+    const info = sec?.querySelector<HTMLElement>('.rb-ev-info');
+    if (!stage || !head || !info) return;
+    const set = () => {
+      stage.style.setProperty('--ht', `${head.offsetTop + head.offsetHeight + 14}px`);
+      stage.style.setProperty('--hb', `${info.offsetHeight + 18}px`);
+    };
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(head); ro.observe(info); ro.observe(stage);
+    return () => ro.disconnect();
+  }, []);
 
   useStage(root, (tl) => {
     tl.fromTo('.rb-ev-eyebrow', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.2 }, 0.08)

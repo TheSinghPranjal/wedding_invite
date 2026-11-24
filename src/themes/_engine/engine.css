@@ -1,0 +1,103 @@
+/* Shared invitation engine (themes 07+). Everything is prefixed iv- or scoped to .iv / html.iv-active.
+   Colours and fonts come from the theme spec as CSS custom properties set on <html> while a theme is mounted. */
+@import url('https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit&display=swap');
+
+.iv { --k: 1; font-family: var(--f-body); color: var(--ink); background: var(--stage); -webkit-font-smoothing: antialiased; }
+@media (max-width: 700px) { .iv { --k: .5; } }
+html.iv-active, html.iv-active body { background: var(--stage); overflow-x: clip; scroll-behavior: auto; }
+html.iv-active ::selection { background: color-mix(in srgb, var(--gold2), transparent 65%); }
+html.iv-active ::-webkit-scrollbar { width: 6px; } html.iv-active ::-webkit-scrollbar-track { background: var(--stage); } html.iv-active ::-webkit-scrollbar-thumb { background: var(--gold2); border-radius: 3px; }
+html.iv-active.intro-open, html.iv-active.intro-open body { overflow: hidden; }
+html.iv-active.lenis, html.iv-active.lenis body { height: auto; }
+.iv *, .iv *::before, .iv *::after { box-sizing: border-box; }
+.iv h1, .iv h2, .iv h3, .iv p { margin: 0; }
+.iv svg { display: block; max-width: none; }
+
+/* ---------- scaffolding: full-bleed stage with a portrait (9:16) card centred in it ---------- */
+.iv-scene { position: relative; width: 100%; overflow: hidden; }
+.iv-stage { position: relative; width: 100%; height: 100vh; height: 100svh; overflow: hidden; background: var(--stage); --bw: min(100vw, calc(100svh * .5625)); }
+.iv-board { position: absolute; top: 0; bottom: 0; left: calc(50% - var(--bw) / 2); width: var(--bw); container-type: inline-size; overflow: hidden; background: var(--paper); }
+@media (min-width: 800px) { .iv-board { border-radius: 14px; box-shadow: 0 28px 60px -28px rgba(0, 0, 0, .45), 0 0 0 1px color-mix(in srgb, var(--gold2), transparent 80%); top: 14px; bottom: 14px; } }
+.iv-fill { position: absolute; inset: 0; }
+.iv-text { position: absolute; left: 0; right: 0; z-index: 6; text-align: center; padding: 0 12cqw; }
+.iv-fit { width: 100%; height: 100%; } .iv-fit-w { width: 100%; height: auto; } .iv-fit-h { height: 100%; width: auto; }
+.iv-stack { display: grid; justify-items: center; gap: 1.6cqw; }
+
+/* typography */
+.iv-display { font-family: var(--f-display); text-transform: uppercase; letter-spacing: .1em; font-weight: 400; line-height: 1.25; }
+.iv-serif { font-family: var(--f-body); font-weight: 500; }
+.iv-ital { font-family: var(--f-body); font-style: italic; font-weight: 500; line-height: 1.45; }
+.iv-names { font-family: var(--f-script); font-weight: 400; line-height: 1.1; color: var(--accent); }
+.iv-sans { font-family: var(--f-sans); font-weight: 400; }
+.iv-hi, .iv-om { font-family: 'Tiro Devanagari Sanskrit', serif; line-height: 1; }
+.iv-om { display: inline-block; }
+.iv-foil { background: linear-gradient(100deg, var(--gold3) 0%, var(--gold2) 28%, var(--gold1) 46%, var(--gold2) 62%, var(--gold3) 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: iv-foil 7s ease-in-out infinite alternate; }
+@keyframes iv-foil { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+.iv-glowtext { text-shadow: 0 0 18px color-mix(in srgb, var(--gold1), transparent 40%); }
+
+/* handmade paper grain */
+.iv-paper::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 9; mix-blend-mode: multiply; opacity: var(--grain, .45);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feDiffuseLighting lighting-color='%23fff' surfaceScale='1.4'><feDistantLight azimuth='45' elevation='58'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>"); }
+.iv-pf { fill: var(--paper); }
+.iv-pattern { position: absolute; inset: 0; width: 100%; height: 100%; }
+.iv-wash { position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 20%, color-mix(in srgb, var(--gold1), transparent 70%), transparent 55%), radial-gradient(ellipse at 80% 85%, color-mix(in srgb, var(--bloom), transparent 65%), transparent 50%); }
+
+/* ornaments */
+.iv-sides { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.iv-orn { position: absolute; width: calc(var(--s) * var(--k)); height: calc(var(--s) * var(--k)); margin-top: calc(var(--s) * var(--k) * -.5); opacity: 0; will-change: transform, opacity; }
+.iv-orn svg { width: 100%; height: 100%; overflow: visible; }
+@media (prefers-reduced-motion: reduce) { .iv-orn { opacity: var(--op); } }
+.iv-spin { transform-box: view-box; transform-origin: 50% 50%; animation: iv-spin var(--dur, 120s) linear infinite; }
+@keyframes iv-spin { to { transform: rotate(calc(360deg * var(--dir, 1))); } }
+
+/* hanging elements */
+.iv-lanrow { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+.iv-lan { position: absolute; top: 0; }
+.iv-swing { transform-origin: 50% 0; animation: iv-swing 5s ease-in-out infinite alternate; display: flex; flex-direction: column; align-items: center; }
+@keyframes iv-swing { from { transform: rotate(-3.2deg); } to { transform: rotate(3.2deg); } }
+.iv-chain { display: block; flex: none; }
+.iv-glow { animation: iv-glow 3.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes iv-glow { from { opacity: .55; transform: scale(.94); } to { opacity: .95; transform: scale(1.04); } }
+.iv-flicker { animation: iv-flick 2.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes iv-flick { 0% { opacity: .82; transform: scale(.97, .95); } 60% { opacity: 1; } 100% { opacity: .92; transform: scale(1.02, 1.03); } }
+.iv-twinkle { animation: iv-twinkle 2.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes iv-twinkle { from { opacity: .35; } to { opacity: 1; } }
+.iv-water { animation: iv-water 2.4s ease-in-out infinite alternate; }
+@keyframes iv-water { from { opacity: .35; } to { opacity: .95; } }
+
+/* misc motion */
+.iv-sway { transform-box: fill-box; transform-origin: 50% 0; animation: iv-sway 5s ease-in-out infinite alternate; }
+@keyframes iv-sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+.iv-breeze { transform-origin: 50% 100%; animation: iv-breeze 6s ease-in-out infinite alternate; }
+@keyframes iv-breeze { from { transform: rotate(-1deg); } to { transform: rotate(1deg); } }
+.iv-fx { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 8; }
+.iv-petal { position: absolute; top: -40px; animation: iv-fall linear infinite; will-change: transform; }
+@keyframes iv-fall { 0% { transform: translate3d(0, -40px, 0) rotate(0); opacity: 0; } 8% { opacity: 1; } 50% { transform: translate3d(var(--sway), 50vh, 0) rotate(200deg); } 100% { transform: translate3d(calc(var(--sway) * -.6), 110vh, 0) rotate(420deg); opacity: .6; } }
+.iv-dust { position: absolute; border-radius: 50%; background: radial-gradient(circle, #FFF6CF, var(--gold2) 60%, transparent 72%); animation: iv-dustf ease-in-out infinite; }
+@keyframes iv-dustf { 0%, 100% { transform: translateY(0) scale(1); opacity: .15; } 50% { transform: translateY(-22px) scale(1.4); opacity: .9; } }
+@media (prefers-reduced-motion: reduce) {
+  .iv-spin, .iv-swing, .iv-glow, .iv-flicker, .iv-sway, .iv-breeze, .iv-petal, .iv-dust, .iv-foil, .iv-twinkle, .iv-water { animation: none !important; }
+}
+@media (prefers-reduced-motion: no-preference) { .iv-scene.is-pre .g-anim { opacity: 0; } }
+
+/* ui */
+.iv-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.7rem; border: 1px solid currentColor; font-family: var(--f-sans); font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; background: transparent; color: var(--ink); cursor: pointer; text-decoration: none; transition: all .35s; border-radius: 999px; }
+.iv-btn:hover { background: var(--gold2); color: var(--paper); border-color: var(--gold2); }
+.iv-btn--gold { background: linear-gradient(100deg, var(--gold3), var(--gold1), var(--gold2)); color: #fff; border-color: var(--gold2); text-shadow: 0 1px 2px rgba(0, 0, 0, .25); }
+.iv-btn--light { color: var(--feature-ink); border-color: color-mix(in srgb, var(--feature-ink), transparent 30%); } .iv-btn--light:hover { background: var(--feature-ink); color: var(--feature); }
+.iv-btn[aria-disabled='true'] { opacity: .45; cursor: not-allowed; pointer-events: none; }
+.iv-btn:focus-visible, .iv-field:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
+.iv-back { position: fixed; top: 14px; left: 14px; z-index: 60; padding: .45rem 1rem; border: 1px solid var(--gold2); border-radius: 999px; background: color-mix(in srgb, var(--paper), transparent 12%); backdrop-filter: blur(6px); color: var(--ink); font-family: var(--f-sans); font-size: .64rem; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; }
+.iv-music { position: fixed; right: 16px; bottom: 16px; z-index: 50; width: 50px; height: 50px; border-radius: 50%; border: 1px solid var(--gold2); background: color-mix(in srgb, var(--paper), transparent 10%); backdrop-filter: blur(6px); display: grid; place-items: center; cursor: pointer; transition: transform .3s; }
+.iv-music:hover { transform: scale(1.07); } .iv-music svg { width: 20px; height: 20px; fill: var(--gold2); }
+.iv-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 70; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--gold3), var(--gold1), var(--gold2)); }
+.iv-field { width: 100%; background: transparent; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--ink), transparent 50%); padding: .7rem 0; color: var(--ink); font: inherit; font-size: 1.15rem; }
+.iv-label { font-family: var(--f-sans); font-size: .66rem; letter-spacing: .26em; text-transform: uppercase; color: var(--accent); display: block; }
+.iv-err { color: #C0392B; font-size: .95rem; margin-top: .25rem; }
+.iv-choice { flex: 1; min-height: 48px; display: grid; place-items: center; border: 1px solid var(--gold2); border-radius: 12px; font-size: 1rem; cursor: pointer; text-align: center; padding: 0 .5rem; color: var(--ink); }
+.iv-choice:has(:checked) { background: var(--gold2); color: var(--paper); }
+.iv-intro { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 1.5rem; background: radial-gradient(ellipse at 50% 40%, var(--paper), var(--stage)); overflow: hidden; }
+.iv-intro__m { position: absolute; width: min(150vw, 900px); height: min(150vw, 900px); color: var(--gold2); opacity: .35; }
+.iv-intro__card { position: relative; width: min(100%, 24rem); text-align: center; padding: 3rem 1.6rem 2.2rem; background: color-mix(in srgb, var(--paper), transparent 6%); border: 1px solid var(--gold2); outline: 1px solid color-mix(in srgb, var(--gold2), transparent 55%); outline-offset: -8px; color: var(--ink); }
+.iv-link { color: inherit; text-underline-offset: 4px; }
+.iv-fn { display: grid; justify-items: center; gap: .6cqw; }

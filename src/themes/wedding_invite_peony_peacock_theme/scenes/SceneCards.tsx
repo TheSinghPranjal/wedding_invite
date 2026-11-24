@@ -54,10 +54,10 @@ export function SceneSaveTheDate({ opened }: { opened: boolean }) {
             <div className="s1-plaque-s" style={{ position: 'relative', width: '100%', height: '100%', filter: 'drop-shadow(0 18px 24px rgba(110,20,50,.35))' }}>
               <RaspberryPlaque className="bp-fit" />
               <A className="s1-flower" style={{ left: '28%', top: '5%', width: '44%' }}><LineFlower className="bp-fit-w" />{[0, 1, 2, 3, 4].map((i) => <span key={i} className="s1-petal" style={{ position: 'absolute', left: '46%', top: '40%', width: 8, height: 12, borderRadius: '50% 50% 50% 0', background: '#F6E5E5', opacity: 0 }} />)}</A>
-              <div style={{ position: 'absolute', inset: 0, display: 'grid', alignContent: 'start', justifyItems: 'center', textAlign: 'center', color: '#FFF4F2', paddingTop: '38%' }}>
+              <div style={{ position: 'absolute', inset: 0, display: 'grid', alignContent: 'start', justifyItems: 'center', textAlign: 'center', color: '#FFF4F2', paddingTop: '45%' }}>
                 <p className="s1-names bp-display" style={{ fontSize: '3.7cqw', letterSpacing: '.16em', lineHeight: 1.6, maxWidth: '58cqw' }}>{bride.firstName} &amp; {groom.firstName} are getting married</p>
-                <div style={{ overflow: 'hidden', marginTop: '7cqw' }}><p className="s1-title bp-display" style={{ fontSize: '10.5cqw', letterSpacing: '.04em', textTransform: 'none', lineHeight: 1.2 }}>Save the<br />Date</p></div>
-                <p className="s1-date bp-display" style={{ fontSize: '4.3cqw', marginTop: '10cqw' }}>{d ? `${d.month} ${Number(d.day)}, ${d.year}` : 'Date to be announced'}</p>
+                <div style={{ overflow: 'hidden', marginTop: '5cqw' }}><p className="s1-title bp-display" style={{ fontSize: '10.5cqw', letterSpacing: '.04em', textTransform: 'none', lineHeight: 1.2 }}>Save the<br />Date</p></div>
+                <p className="s1-date bp-display" style={{ fontSize: '4.3cqw', marginTop: '7cqw' }}>{d ? `${d.month} ${Number(d.day)}, ${d.year}` : 'Date to be announced'}</p>
               </div>
             </div>
           </A>
@@ -88,7 +88,7 @@ export function ScenePeacockInvite() {
       .fromTo('.p-string', { y: -240, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, stagger: 0.06, ease: 'power2.out' }, 0.1)
       .fromTo('.p-panel', { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3 }, 0.05)
       .fromTo('.p-line', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.12, stagger: 0.06 }, 0.25)
-      .fromTo('.p-name', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.2, stagger: 0.14 }, 0.22)
+      .fromTo('.p-name', { clipPath: 'inset(-30% 100% -30% -10%)' }, { clipPath: 'inset(-30% -10% -30% -10%)', duration: 0.2, stagger: 0.14 }, 0.22)
       .fromTo('.p-bottom', { yPercent: 100 }, { yPercent: 0, duration: 0.35, ease: 'power2.out' }, 0.3)
       .fromTo('.p-branch', { xPercent: -30, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.35 }, 0.3)
       .fromTo('.p-branch-r', { xPercent: 30, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.35 }, 0.3);
@@ -107,9 +107,9 @@ export function ScenePeacockInvite() {
           {[22, 34, 66, 78].map((x, i) => <A key={x} className="p-string" style={{ left: `${x}%`, top: 0, width: '7cqw', zIndex: 3 }}><PinkString length={70 + (i % 2) * 40} delay={i * 0.4} /></A>)}
           <div className="bp-text" style={{ top: '31%', display: 'grid', gap: '1.4cqw', justifyItems: 'center', color: '#2B1A20', zIndex: 5 }}>
             <p className="p-line bp-sans" style={{ fontSize: '3.7cqw', lineHeight: 1.5 }}>you are cordially invited<br />to the wedding of</p>
-            <p className="p-name bp-names" style={{ fontSize: '19cqw', color: '#AB5670', marginTop: '3cqw' }}>{bride.firstName}</p>
+            <p className="p-name bp-names" style={{ fontSize: '15.5cqw', color: '#AB5670', marginTop: '3cqw', whiteSpace: 'nowrap' }}>{bride.firstName}</p>
             <p className="p-line bp-sans" style={{ fontSize: '3.8cqw' }}>and</p>
-            <p className="p-name bp-names" style={{ fontSize: '19cqw', color: '#AB5670' }}>{groom.firstName}</p>
+            <p className="p-name bp-names" style={{ fontSize: '15.5cqw', color: '#AB5670', whiteSpace: 'nowrap' }}>{groom.firstName}</p>
             <p className="p-line bp-sans" style={{ fontSize: '4.2cqw', background: '#AF4C6C', color: '#FFF9EF', padding: '1.6cqw 5cqw', borderRadius: '99px', marginTop: '3cqw', letterSpacing: '.04em' }}>{d ? `${d.month} ${Number(d.day)}, ${d.year}` : 'Date to be announced'}{t ? ` | ${t}` : ''}</p>
             <p className="p-line bp-sans" style={{ fontSize: '3.8cqw', lineHeight: 1.5, maxWidth: '66cqw', marginTop: '2cqw' }}>{v.name || 'Venue to be announced'}{v.addr ? <><br />{v.addr}</> : null}</p>
           </div>
@@ -154,7 +154,7 @@ export function SceneFamilyCard() {
           <A className="f-frame" style={{ left: '13cqw', right: '13cqw', top: '5cqw', bottom: '5cqw', background: '#F8E9E8', zIndex: 1 }}><GoldBorder inset={4} /></A>
           {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([x, y], i) => <A key={i} className="f-corner" style={{ left: x ? undefined : '-4cqw', right: x ? '-4cqw' : undefined, top: y ? undefined : '-4cqw', bottom: y ? '-4cqw' : undefined, width: '38cqw', zIndex: 3, transform: `scale(${x ? -1 : 1}, ${y ? -1 : 1})` }}><RoseCorner className="bp-fit-w" /></A>)}
           {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([x, y], i) => <A key={`s${i}`} className="f-sprig" style={{ left: x ? undefined : '15cqw', right: x ? '15cqw' : undefined, top: y ? undefined : '26cqw', bottom: y ? '26cqw' : undefined, width: '16cqw', zIndex: 2, transform: `scale(${x ? -1 : 1}, ${y ? -1 : 1})` }}><Sprig className="bp-fit-w" /></A>)}
-          <div className="bp-text" style={{ top: '9cqw', bottom: '9cqw', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: '1.6cqw', color: '#9B4A62', zIndex: 4, padding: '0 18cqw' }}>
+          <div className="bp-text" style={{ top: '14cqw', bottom: '30cqw', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: '1.6cqw', color: '#9B4A62', zIndex: 4, padding: '0 18cqw' }}>
             {host.length ? host.map((m) => hand(m.name)) : hand('Together with our families')}
             {small('cordially invite your esteemed presence')}{small(host.length ? 'for the marriage of' : 'to celebrate the marriage of')}
             <p className="f-name bp-names" style={{ fontSize: '14cqw', color: '#9B4A62' }}>{bride.firstName}</p>
@@ -189,7 +189,7 @@ export function SceneWeddingLineArt() {
       .to('.w-title, .w-invit', { opacity: 0, duration: 0.12 }, 0.58)
       .to('.w-peacock-a, .w-peacock-b', { opacity: 0.35, duration: 0.2 }, 0.58)
       .to('.w-couple', { scale: 0.45, y: () => -(root.current?.clientHeight ?? 800) * 0.2, transformOrigin: '50% 0', duration: 0.3, ease: 'power2.inOut' }, 0.58)
-      .fromTo('.w-text > *', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.1, stagger: 0.06 }, 0.72);
+      .fromTo('.w-text > *', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.1, stagger: 0.05 }, 0.48);
   }, { end: '+=230%' });
   const col = '#B5543A';
   return (
@@ -197,20 +197,20 @@ export function SceneWeddingLineArt() {
       <div className="bp-stage" style={{ background: '#F3E8CF' }}>
         <SideOrnamentController specs={orbits(['gold', 'rose'], 0.5)} color="#E3B0B8" />
         <div className="bp-board" style={{ background: 'radial-gradient(ellipse at 50% 40%, #F8EFD9, #F0E3C4)' }}>
-          {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([x, y], i) => <A key={i} className="w-corner" style={{ left: x ? undefined : '-5cqw', right: x ? '-5cqw' : undefined, top: y ? undefined : '-5cqw', bottom: y ? '-5cqw' : undefined, width: '36cqw', zIndex: 2, transform: `scale(${x ? -1 : 1}, ${y ? -1 : 1})` }}><RoseCorner tone="coral" className="bp-fit-w" /></A>)}
-          {[22, 40, 60, 76].map((y, i) => <A key={y} className="w-edge" style={{ left: i % 2 ? undefined : '-3cqw', right: i % 2 ? '-3cqw' : undefined, top: `${y}%`, width: '9cqw', zIndex: 2 }}><svg viewBox="-20 -20 40 40" className="bp-fit-w"><Magnolia x={0} y={0} r={15} rot={i * 40} /></svg></A>)}
+          {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([x, y], i) => <A key={i} className="w-corner" style={{ left: x ? undefined : '-5cqw', right: x ? '-5cqw' : undefined, top: y ? undefined : '-5cqw', bottom: y ? '-5cqw' : undefined, width: y ? '27cqw' : '36cqw', zIndex: 2, transform: `scale(${x ? -1 : 1}, ${y ? -1 : 1})` }}><RoseCorner tone="coral" className="bp-fit-w" /></A>)}
+          {[22, 40, 60, 76].map((y, i) => <A key={y} className="w-edge" style={{ left: i % 2 ? undefined : '-4.5cqw', right: i % 2 ? '-4.5cqw' : undefined, top: `${y}%`, width: '8cqw', zIndex: 2 }}><svg viewBox="-20 -20 40 40" className="bp-fit-w"><Magnolia x={0} y={0} r={15} rot={i * 40} /></svg></A>)}
           <A className="w-peacock-a" style={{ left: '4cqw', bottom: '14%', width: '26cqw', zIndex: 3 }}><Peacock className="bp-fit-w" /></A>
           <A className="w-peacock-b" style={{ right: '4cqw', top: '12%', width: '26cqw', zIndex: 3, transform: 'scaleX(-1)' }}><Peacock className="bp-fit-w" /></A>
           <A className="w-couple" style={{ left: '50%', top: '22%', width: '60cqw', marginLeft: '-30cqw', zIndex: 4 }}><LineCouple className="bp-fit-w" /></A>
           <p className="w-title bp-mar" style={{ position: 'absolute', left: '16cqw', top: '24%', fontSize: '7cqw', color: col, zIndex: 5 }}>Wedding</p>
           <p className="w-invit bp-mar" style={{ position: 'absolute', right: '14cqw', bottom: '17%', fontSize: '7cqw', color: col, zIndex: 5 }}><Letters text="INVITATION" /></p>
-          <div className="w-text bp-text" style={{ top: '34%', display: 'grid', gap: '2cqw', justifyItems: 'center', color: col, zIndex: 5 }}>
+          <div className="w-text bp-text" style={{ top: '30%', display: 'grid', gap: '2cqw', justifyItems: 'center', color: col, zIndex: 5 }}>
             <p className="bp-mar" style={{ fontSize: '4.4cqw', lineHeight: 1.5, maxWidth: '72cqw' }}>Invite you to celebrate their wedding</p>
-            <p className="bp-mar" style={{ fontSize: '15cqw', lineHeight: 1.05, letterSpacing: '.1em', marginTop: '3cqw' }}>{bride.firstName}</p>
+            <p className="bp-mar" style={{ fontSize: '13cqw', lineHeight: 1.05, letterSpacing: '.1em', marginTop: '2cqw' }}>{bride.firstName}</p>
             <p className="bp-mar" style={{ fontSize: '9cqw', lineHeight: 0.9 }}>&amp;</p>
-            <p className="bp-mar" style={{ fontSize: '15cqw', lineHeight: 1.05, letterSpacing: '.1em' }}>{groom.firstName}</p>
-            <p className="bp-mar" style={{ fontSize: '7.4cqw', marginTop: '5cqw', letterSpacing: '.1em' }}>{d ? d.dots : 'Date to be announced'}</p>
-            <p className="bp-mar" style={{ fontSize: '5.6cqw', marginTop: '3cqw' }}>{v.name || 'Venue to be announced'}</p>
+            <p className="bp-mar" style={{ fontSize: '13cqw', lineHeight: 1.05, letterSpacing: '.1em' }}>{groom.firstName}</p>
+            <p className="bp-mar" style={{ fontSize: '7cqw', marginTop: '3cqw', letterSpacing: '.1em' }}>{d ? d.dots : 'Date to be announced'}</p>
+            <p className="bp-mar" style={{ fontSize: '5.2cqw', marginTop: '1.5cqw' }}>{v.name || 'Venue to be announced'}</p>
             {v.addr && <p className="bp-mar" style={{ fontSize: '3.8cqw', maxWidth: '70cqw', lineHeight: 1.5 }}>{v.addr}</p>}
           </div>
         </div>

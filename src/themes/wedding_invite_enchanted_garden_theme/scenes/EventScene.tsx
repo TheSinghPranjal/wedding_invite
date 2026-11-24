@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import type { WeddingEvent } from '../../../data/weddingData';
 import weddingData from '../../../data/weddingData';
 import { gsap } from '../lib/gsap';
@@ -22,6 +22,23 @@ export default function EventScene({ event: ev, index }: { event: WeddingEvent; 
   const place = ev.venue || venue.name;
   const address = ev.address || (ev.venue ? '' : [venue.address, venue.city].filter(Boolean).join(', '));
   const maps = ev.mapsUrl || venue.mapsUrl;
+
+  // Keep hero art between the title block and the details block on every board shape (phones are taller than 9:16):
+  // publish their measured extents as --ht / --hb (px) on the board; EventArt's Box clamps to them.
+  useLayoutEffect(() => {
+    const board = root.current?.querySelector<HTMLElement>('.tg-board');
+    const head = board?.querySelector<HTMLElement>('.tg-text');
+    const info = board?.querySelector<HTMLElement>('.tg-ev-info');
+    if (!board || !head || !info) return;
+    const set = () => {
+      board.style.setProperty('--ht', `${head.offsetTop + head.offsetHeight + 10}px`);
+      board.style.setProperty('--hb', `${board.clientHeight - info.offsetTop + 12}px`);
+    };
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(head); ro.observe(info); ro.observe(board);
+    return () => ro.disconnect();
+  }, []);
 
   useStage(root, (tl) => {
     tl.fromTo('.tg-ev-title', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25 }, 0.05)
@@ -47,7 +64,7 @@ export default function EventScene({ event: ev, index }: { event: WeddingEvent; 
         {ev.image && <img src={ev.image} alt="" loading="lazy" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.3 }} />}
         <div className="tg-board" style={{ ['--db' as string]: st.detailsBottom }}>
           <Art />
-          <div className="tg-text" style={{ top: st.titleTop }}>
+          <div className="tg-text" style={{ top: st.titleTop, padding: '0 20cqw' }}>
             <p className="tg-ev-title" style={{ marginTop: 0 }}><span className={serif} style={{ fontSize: st.title.length > 18 ? '8cqw' : '10cqw', color: st.light ? st.accent : '#FFF1F3', display: 'block', textTransform: st.chapter === 'botanical' ? 'uppercase' : undefined, letterSpacing: st.chapter === 'botanical' ? '.08em' : undefined }}>{st.title}</span></p>
             {isWedding && <p className="tg-ev-tag tg-gilda" style={{ fontSize: '7cqw', marginTop: '1.5cqw', letterSpacing: '.06em' }}>{bride.firstName.toUpperCase()} &amp; {groom.firstName.toUpperCase()}<span className="tg-pop" style={{ display: 'block', fontSize: '3.4cqw', color: st.accent, marginTop: '1.4cqw' }}>{brandDate()}</span></p>}
             {st.tagline && <p className="tg-ev-tag tg-pop" style={{ fontSize: '2.9cqw', marginTop: '2.4cqw', lineHeight: 1.6, maxWidth: '76cqw', marginInline: 'auto', opacity: 0.92 }}>{st.tagline}</p>}

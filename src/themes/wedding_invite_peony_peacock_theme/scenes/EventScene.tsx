@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import type { WeddingEvent } from '../../../data/weddingData';
 import weddingData from '../../../data/weddingData';
 import { gsap } from '../lib/gsap';
@@ -22,6 +22,23 @@ export default function EventScene({ event: ev, index }: { event: WeddingEvent; 
   const place = ev.venue || venue.name;
   const address = ev.address || (ev.venue ? '' : [venue.address, venue.city].filter(Boolean).join(', '));
   const maps = ev.mapsUrl || venue.mapsUrl;
+
+  // Keep hero art between the title block and the details block on every board shape (phones are taller than 9:16):
+  // publish their measured extents as --ht / --hb (px) on the board; EventArt's Box clamps to them.
+  useLayoutEffect(() => {
+    const board = root.current?.querySelector<HTMLElement>('.bp-board');
+    const head = board?.querySelector<HTMLElement>('.bp-text');
+    const info = board?.querySelector<HTMLElement>('.bp-ev-info');
+    if (!board || !head || !info) return;
+    const set = () => {
+      board.style.setProperty('--ht', `${head.offsetTop + head.offsetHeight + 10}px`);
+      board.style.setProperty('--hb', `${board.clientHeight - info.offsetTop + 12}px`);
+    };
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(head); ro.observe(info); ro.observe(board);
+    return () => ro.disconnect();
+  }, []);
 
   useStage(root, (tl) => {
     tl.fromTo('.bp-ev-title', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25 }, 0.05)

@@ -18,7 +18,7 @@ const orbits = (a: OrbitSpec['kind'], b: OrbitSpec['kind'], op = 0.45): OrbitSpe
 
 /** Central art area between the title block and the details; `--db` is the details block's bottom offset. */
 const Box = ({ children, z = 3, top = '25%' }: { children: ReactNode; z?: number; top?: string }) => (
-  <A className="ep-ev-hero" style={{ left: 0, right: 0, top, bottom: 'calc(var(--db, 4cqw) + 44cqw)', zIndex: z, display: 'grid', placeItems: 'end center' }}>{children}</A>
+  <A className="ep-ev-hero" style={{ left: 0, right: 0, top: `max(${top}, var(--ht, 0px))`, bottom: 'max(calc(var(--db, 4cqw) + 44cqw), var(--hb, 0px))', zIndex: z, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>{children}</A>
 );
 const low = 'calc(var(--db, 4cqw) + 38cqw)';
 
@@ -52,7 +52,7 @@ export function SangeetArt() {
     <SideOrnamentLayer specs={orbits('filigree', 'medallion', 0.5)} color="#E5D1A2" />
     <GoldDust count={32} seed={12} />
     <L d={0.05} z={1}><div className="ep-spot" /></L>
-    <L d={0.2} z={2}>{[5, 12, 19].map((x, i) => <A key={x} style={{ left: `${x}%`, top: 0, width: '6.5cqw' }}><ElephantString length={90 + i * 30} delay={i * 0.4} className="ep-fit-w" /></A>)}{[5, 12, 19].map((x, i) => <A key={`r${x}`} style={{ right: `${x}%`, top: 0, width: '6.5cqw' }}><ElephantString length={90 + i * 30} delay={i * 0.4 + 0.2} className="ep-fit-w" /></A>)}</L>
+    <L d={0.2} z={2}>{[3, 8, 13].map((x, i) => <A key={x} style={{ left: `${x}%`, top: 0, width: '6.5cqw' }}><ElephantString length={90 + i * 30} delay={i * 0.4} className="ep-fit-w" /></A>)}{[3, 8, 13].map((x, i) => <A key={`r${x}`} style={{ right: `${x}%`, top: 0, width: '6.5cqw' }}><ElephantString length={90 + i * 30} delay={i * 0.4 + 0.2} className="ep-fit-w" /></A>)}</L>
     <Box><div style={{ position: 'relative', height: '96%', maxHeight: '104cqw', aspectRatio: '4 / 5' }}>
       <svg viewBox="0 0 300 380" className="ep-fit" fill="none" stroke="#E5D1A2" strokeWidth="2"><path d="M10 380V150C10 80 80 48 150 16c70 32 140 64 140 134v230" /><path d="M36 380V156C36 96 96 70 150 44c54 26 114 52 114 112v224" opacity=".6" /><ellipse cx="150" cy="372" rx="140" ry="14" fill="rgba(229,209,162,.22)" stroke="none" /></svg>
       <A className="ep-dance" style={{ left: '10%', bottom: 0, width: '80%' }}><DanceCouple palette="sangeet" className="ep-fit-w" /></A>
@@ -75,7 +75,7 @@ export function ReceptionArt() {
   return (<>
     <SideOrnamentLayer specs={orbits('medallion', 'filigree', 0.35)} color="#C6A45D" />
     <GoldDust count={26} seed={13} /><Petals count={8} seed={14} colors={['#F8F1E3', '#E5D1A2', '#E6A9B0']} />
-    <L d={0.1} z={1}><A style={{ left: '14cqw', right: '14cqw', top: '10%', bottom: 'calc(var(--db, 4cqw) + 40cqw)' }}><GoldArch className="ep-fit" /></A></L>
+    <L d={0.1} z={1}><A style={{ left: '14cqw', right: '14cqw', top: 'max(10%, calc(var(--ht, 0px) - 2cqw))', bottom: 'max(calc(var(--db, 4cqw) + 40cqw), var(--hb, 0px))' }}><GoldArch className="ep-fit" /></A></L>
     <Box top="34%"><div style={{ position: 'relative', width: '84cqw', aspectRatio: '1' }}><FloralRoundArch className="ep-fit" /><A style={{ left: '20%', bottom: '2%', width: '60%' }}><WhiteCouple className="ep-fit-w" /></A></div></Box>
     <L d={0.4} z={4}>{[10, 88, 80].map((x, i) => <A key={x} style={{ left: `${x}%`, top: `${40 + i * 8}%`, width: '9cqw' }}><Sparkle className="ep-fit-w" /></A>)}</L>
   </>);

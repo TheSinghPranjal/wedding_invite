@@ -15,7 +15,7 @@ const orbits = (a: OrbitSpec['kind'], b: OrbitSpec['kind']): OrbitSpec[] => [
 ];
 
 /** The central art area (between title block and details). */
-const Box = ({ children, z = 3, top = '25%' }: { children: React.ReactNode; z?: number; top?: string }) => <A className="tg-ev-hero" style={{ left: 0, right: 0, top, bottom: 'calc(var(--db, 4cqw) + 42cqw)', zIndex: z, display: 'grid', placeItems: 'end center' }}>{children}</A>;
+const Box = ({ children, z = 3, top = '25%' }: { children: React.ReactNode; z?: number; top?: string }) => <A className="tg-ev-hero" style={{ left: 0, right: 0, top: `max(${top}, var(--ht, 0px))`, bottom: 'max(calc(var(--db, 4cqw) + 42cqw), var(--hb, 0px))', zIndex: z, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>{children}</A>;
 
 export function HaldiArt() {
   return (<>
@@ -23,8 +23,8 @@ export function HaldiArt() {
     <Petals count={22} seed={4} colors={['#F59A1E', '#FFD84F', '#E2552B', '#FFE27A']} /><GoldDust count={18} seed={5} />
     <L d={0.1} z={1}><MarigoldTorana className="tg-torana" /></L>
     <L d={0.25}>
-      <A style={{ left: '6%', top: 0, width: '8cqw' }}><FlowerString length={210} /></A><A style={{ left: '16%', top: 0, width: '8cqw' }}><FlowerString length={140} delay={0.5} /></A>
-      <A style={{ right: '6%', top: 0, width: '8cqw' }}><FlowerString length={210} delay={0.8} /></A><A style={{ right: '16%', top: 0, width: '8cqw' }}><FlowerString length={140} delay={1.2} /></A>
+      <A style={{ left: '6%', top: 0, width: '8cqw' }}><FlowerString length={210} /></A><A style={{ left: '13%', top: 0, width: '8cqw' }}><FlowerString length={140} delay={0.5} /></A>
+      <A style={{ right: '6%', top: 0, width: '8cqw' }}><FlowerString length={210} delay={0.8} /></A><A style={{ right: '13%', top: 0, width: '8cqw' }}><FlowerString length={140} delay={1.2} /></A>
     </L>
     <L d={0.4} z={2}>
       <A className="tg-umb" style={{ left: '4%', top: '28%', width: '26cqw' }}><Umbrella a="#E8408A" b="#F7B52D" /></A>

@@ -43,7 +43,7 @@ export function HaldiArt() {
       <A style={{ left: '3%', top: '26%', width: 'min(24vw,150px)' }}><Umbrella a="#E8408A" b="#F7B52D" /></A>
       <A style={{ right: '3%', top: '24%', width: 'min(24vw,150px)' }}><Umbrella a="#F7B52D" b="#E8408A" /></A>
     </L>
-    <L d={0.2} z={3}><A style={{ left: '50%', top: '27%', bottom: '17%', transform: 'translateX(-50%)', width: 'min(100%,520px)' }} className="rb-ev-hero"><Couple variant="haldi" className="rb-fit" /></A></L>
+    <L d={0.2} z={3}><A style={{ left: '50%', top: 'max(27%, var(--ht, 0px))', bottom: 'max(17%, var(--hb, 0px))', transform: 'translateX(-50%)', width: 'min(100%,520px)' }} className="rb-ev-hero"><Couple variant="haldi" className="rb-fit" /></A></L>
     <L d={0.6} z={4}>
       <A style={{ left: '-2%', bottom: '14%', width: 'min(22vw,150px)' }}><BananaLeaf /></A><A style={{ right: '-2%', bottom: '14%', width: 'min(22vw,150px)', transform: 'scaleX(-1)' }}><BananaLeaf /></A>
       <A style={{ left: '16%', bottom: '19%', width: 'min(24vw,170px)' }}><Thali /></A><A style={{ right: '16%', bottom: '19%', width: 'min(24vw,170px)' }}><Thali /></A>
@@ -62,11 +62,11 @@ export function MehendiArt() {
       <A style={{ right: '2%', top: '8%', width: 'min(26vw,170px)', color: '#D5AD55', transform: 'scaleX(-1)' }} className="rb-henna"><Henna /></A>
     </L>
     <L d={0.25}>
-      <A style={{ left: '9%', top: 0, width: 'min(18vw,60px)' }}><Lantern chain={90} className="rb-swing" /></A>
-      <A style={{ right: '9%', top: 0, width: 'min(18vw,60px)' }}><Lantern chain={130} className="rb-swing" /></A>
+      <A style={{ left: '2.5%', top: 0, width: 'min(12vw,56px)' }}><Lantern chain={90} className="rb-swing" /></A>
+      <A style={{ right: '2.5%', top: 0, width: 'min(12vw,56px)' }}><Lantern chain={130} className="rb-swing" /></A>
     </L>
     <L d={0.15} z={2}>
-      <A style={{ left: '50%', top: '28%', bottom: '21%', transform: 'translateX(-50%)', aspectRatio: '4 / 5' }} className="rb-ev-hero">
+      <A style={{ left: '50%', top: 'max(28%, var(--ht, 0px))', bottom: 'max(21%, var(--hb, 0px))', transform: 'translateX(-50%)', aspectRatio: '4 / 5' }} className="rb-ev-hero">
         <svg viewBox="0 0 300 380" className="rb-fit" fill="none" stroke="#D5AD55" strokeWidth="3"><path className="rb-draw" d="M20 380V150a130 130 0 0 1 260 0v230M40 380V152a110 110 0 0 1 220 0v228" /><path className="rb-draw" d="M150 18c8 16 8 30 0 44-8-14-8-28 0-44z" /></svg>
         <div style={{ position: 'absolute', inset: '12% 12% 0' }}><Couple variant="mehendi" only="bride" henna className="rb-fit" /></div>
       </A>
@@ -88,14 +88,14 @@ export function SangeetArt() {
       <A style={{ right: 0, top: 0, width: 'min(22vw,170px)', height: '70%', transform: 'scaleX(-1)' }}><Drape className="rb-fit" /></A>
     </L>
     <L d={0.3} z={2}>
-      <A style={{ left: '18%', top: 0, width: 'min(14vw,56px)' }}><Lantern chain={60} className="rb-swing" /></A><A style={{ right: '18%', top: 0, width: 'min(14vw,56px)' }}><Lantern chain={90} className="rb-swing" /></A>
+      <A style={{ left: '4%', top: 0, width: 'min(11vw,52px)' }}><Lantern chain={60} className="rb-swing" /></A><A style={{ right: '4%', top: 0, width: 'min(11vw,52px)' }}><Lantern chain={90} className="rb-swing" /></A>
     </L>
     <L d={0.15} z={2}>
-      <A style={{ left: '50%', top: '26%', bottom: '21%', transform: 'translateX(-50%)', aspectRatio: '1 / 1' }}>
+      <A style={{ left: '50%', top: 'max(26%, var(--ht, 0px))', bottom: 'max(21%, var(--hb, 0px))', transform: 'translateX(-50%)', aspectRatio: '1 / 1' }}>
         <svg viewBox="0 0 300 300" className="rb-fit" fill="none" stroke="#D5AD55" strokeWidth="2.4"><path d="M20 300V140C20 70 90 40 150 14c60 26 130 56 130 126v160" /><path d="M42 300V146C42 84 100 58 150 38c50 20 108 46 108 108v154" opacity=".6" /></svg>
       </A>
     </L>
-    <L d={0.25} z={3}><A style={{ left: '50%', top: '30%', bottom: '21%', transform: 'translateX(-50%)', width: 'min(100%,520px)' }} className="rb-ev-hero"><Couple variant="sangeet" className="rb-fit rb-dance" /></A></L>
+    <L d={0.25} z={3}><A style={{ left: '50%', top: 'max(30%, var(--ht, 0px))', bottom: 'max(21%, var(--hb, 0px))', transform: 'translateX(-50%)', width: 'min(100%,520px)' }} className="rb-ev-hero"><Couple variant="sangeet" className="rb-fit rb-dance" /></A></L>
     <L d={0.5} z={4}>
       <A style={{ left: '8%', bottom: '17%', width: 'min(24vw,150px)' }}><Dholak /></A><A style={{ right: '9%', bottom: '14%', width: 'min(9vw,54px)' }}><Sitar /></A>
       <A style={{ left: '24%', bottom: '17%', width: 'min(12vw,50px)' }}><Diya /></A><A style={{ right: '24%', bottom: '17%', width: 'min(12vw,50px)' }}><Diya /></A>
@@ -113,7 +113,7 @@ export function WeddingArt() {
     <L d={0.25} z={2}>
       <A style={{ left: '4%', top: 0, width: 34, height: '34%' }}><FlowerString length={210} /></A><A style={{ right: '4%', top: 0, width: 34, height: '34%' }}><FlowerString length={210} delay={0.7} /></A>
     </L>
-    <L d={0.2} z={3}><A style={{ left: '50%', top: '25%', bottom: '19%', transform: 'translateX(-50%)', aspectRatio: '1 / 1' }} className="rb-ev-hero rb-mandap"><Mandap className="rb-fit" /></A></L>
+    <L d={0.2} z={3}><A style={{ left: '50%', top: 'max(25%, var(--ht, 0px))', bottom: 'max(19%, var(--hb, 0px))', transform: 'translateX(-50%)', aspectRatio: '1 / 1' }} className="rb-ev-hero rb-mandap"><Mandap className="rb-fit" /></A></L>
     <L d={0.55} z={4}>
       <A style={{ left: '8%', bottom: '14%', width: 'min(10vw,50px)' }}><Diya /></A><A style={{ right: '8%', bottom: '14%', width: 'min(10vw,50px)' }}><Diya /></A>
       <A style={{ left: '1%', bottom: '14%', width: 'min(14vw,90px)' }}><Peacock /></A><A style={{ right: '1%', bottom: '14%', width: 'min(14vw,90px)', transform: 'scaleX(-1)' }}><Peacock /></A>
@@ -131,7 +131,7 @@ export function ReceptionArt() {
       <A style={{ left: '10%', top: 0, width: 'min(18vw,90px)' }}><Chandelier /></A><A style={{ right: '10%', top: 0, width: 'min(18vw,90px)' }}><Chandelier /></A>
       <A style={{ left: '1%', top: 0, width: 'min(18vw,90px)' }}><FlowerBall drop={30} /></A><A style={{ right: '1%', top: 0, width: 'min(18vw,90px)' }}><FlowerBall drop={60} /></A>
     </L>
-    <L d={0.2} z={2}><A style={{ left: '50%', bottom: '17%', transform: 'translateX(-50%)', width: 'min(98vw, 600px, 78svh)', aspectRatio: '400 / 260' }} className="rb-ev-hero"><FloralArch className="rb-fit" /><div style={{ position: 'absolute', inset: '14% 24% 0' }}><Couple variant="reception" className="rb-fit" /></div></A></L>
+    <L d={0.2} z={2}><A style={{ left: '50%', bottom: 'max(17%, var(--hb, 0px))', transform: 'translateX(-50%)', width: 'min(98vw, 600px, 78svh)', aspectRatio: '400 / 260' }} className="rb-ev-hero"><FloralArch className="rb-fit" /><div style={{ position: 'absolute', inset: '14% 24% 0' }}><Couple variant="reception" className="rb-fit" /></div></A></L>
     <L d={0.55} z={4}>
       <A style={{ left: 0, bottom: '14%', width: 'min(24vw,150px)' }}><Peony tone="rose" /></A><A style={{ right: 0, bottom: '14%', width: 'min(24vw,150px)', transform: 'scaleX(-1)' }}><Peony tone="rose" /></A>
       <A style={{ left: '24%', bottom: '14%', width: 'min(14vw,80px)' }}><Lotus /></A><A style={{ right: '24%', bottom: '14%', width: 'min(14vw,80px)' }}><Lotus /></A>
@@ -145,8 +145,8 @@ export function GenericArt({ engagement = false }: { engagement?: boolean }) {
     <SideOrnamentLayer specs={sides('gold')} color="#D5AD55" />
     <GoldDust count={26} seed={21} />
     <Petals count={12} seed={22} colors={engagement ? ['#F4C9C0', '#E9A8A4'] : ['#C23A4A', '#F59A1E']} />
-    <L d={0.1} z={1}><A style={{ left: '50%', top: '30%', bottom: '20%', transform: 'translateX(-50%)', aspectRatio: '1 / 1', color: '#D5AD55', opacity: 0.55 }}><MandalaDecoration className="rb-fit" /></A></L>
-    <L d={0.25} z={2}><A style={{ left: '50%', top: '31%', bottom: '19%', transform: 'translateX(-50%)', width: 'min(100%,420px)' }} className="rb-ev-hero">{engagement ? <Couple variant="engagement" className="rb-fit" /> : <Ganesha className="rb-fit" />}</A></L>
+    <L d={0.1} z={1}><A style={{ left: '50%', top: 'max(30%, var(--ht, 0px))', bottom: 'max(20%, var(--hb, 0px))', transform: 'translateX(-50%)', aspectRatio: '1 / 1', color: '#D5AD55', opacity: 0.55 }}><MandalaDecoration className="rb-fit" /></A></L>
+    <L d={0.25} z={2}><A style={{ left: '50%', top: 'max(31%, var(--ht, 0px))', bottom: 'max(19%, var(--hb, 0px))', transform: 'translateX(-50%)', width: 'min(100%,420px)' }} className="rb-ev-hero">{engagement ? <Couple variant="engagement" className="rb-fit" /> : <Ganesha className="rb-fit" />}</A></L>
     <L d={0.4} z={1}><A style={{ left: '3%', top: '26%', width: 'min(18vw,110px)' }}><Chhatri tone="#F4ECDD" /></A><A style={{ right: '3%', top: '26%', width: 'min(18vw,110px)' }}><Chhatri tone="#F4ECDD" /></A></L>
   </>);
 }

@@ -15,7 +15,7 @@ export default function SceneCountdown() {
   const c = useCountdown(target);
   const { bride, groom, countdownNote } = weddingData;
   useStage(root, (tl) => {
-    tl.fromTo('.c-mandala', { scale: 0.6, opacity: 0, rotation: -30 }, { scale: 1.05, opacity: 1, rotation: 30, duration: 1 }, 0)
+    tl.fromTo('.c-mandala', { scale: 0.6, opacity: 0, rotation: -30 }, { scale: 1.05, opacity: 0.24, rotation: 30, duration: 1 }, 0)
       .fromTo('.c-border .rb-draw', { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.5 }, 0)
       .fromTo('.c-in', { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.18, stagger: 0.08, ease: 'power2.out' }, 0.1);
   }, { end: '+=140%' });
@@ -24,11 +24,12 @@ export default function SceneCountdown() {
     <section id="rb-scene-10" ref={root} className="rb-scene rb-grain">
       <div className="rb-stage rb-burg-bg">
         <SideOrnamentLayer />
-        <div className="c-mandala" style={{ position: 'absolute', left: '50%', top: '50%', width: 'min(130vw,980px)', transform: 'translate(-50%,-50%)', color: '#D5AD55', opacity: 0.26 }}><MandalaDecoration speed={0.35} /></div>
+        <div className="c-mandala" style={{ position: 'absolute', left: '50%', top: '50%', width: 'min(130vw,980px)', transform: 'translate(-50%,-50%)', color: '#D5AD55', opacity: 0.18 }}><MandalaDecoration speed={0.35} /></div>
         <div className="c-border" style={{ position: 'absolute', inset: 0, zIndex: 6 }}><GoldBorder /></div>
         <Petals count={14} seed={71} colors={['#C23A4A', '#E8408A', '#F59A1E']} />
         <GoldDust count={30} seed={72} />
-        <div className="rb-content rb-center" style={{ position: 'absolute', inset: 0, display: 'grid', placeContent: 'center', gap: 'clamp(.6rem,2svh,1.2rem)', padding: '0 1rem' }}>
+        <div aria-hidden="true" style={{ position: 'absolute', inset: 0, zIndex: 2, background: 'radial-gradient(ellipse 60% 48% at 50% 50%, rgba(42,4,20,.82), rgba(42,4,20,.4) 60%, transparent 80%)' }} />
+        <div className="rb-content rb-center" style={{ position: 'absolute', inset: 0, zIndex: 3, display: 'grid', placeContent: 'center', gap: 'clamp(.6rem,2svh,1.2rem)', padding: '0 1rem' }}>
           <p className="c-in rb-eyebrow">The big day is approaching</p>
           <p className="c-in rb-names rb-gold-text" style={{ fontSize: 'clamp(2.6rem,10vw,6rem)' }}>{bride.firstName} &amp; {groom.firstName}</p>
           <p className="c-in rb-cap" style={{ color: '#F1D58B', fontSize: 'clamp(.8rem,2.4vw,1.2rem)' }}>{brandDate()}</p>

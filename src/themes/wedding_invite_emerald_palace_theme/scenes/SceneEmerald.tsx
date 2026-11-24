@@ -174,7 +174,7 @@ export function ScenePalaceDoor() {
       .fromTo('.d-leaf-r', { rotateY: 0 }, { rotateY: 112, duration: 0.5, ease: 'power2.inOut' }, 0.3)
       .fromTo('.d-light', { opacity: 0.2, scale: 0.5 }, { opacity: 1, scale: 1.5, duration: 0.6 }, 0.3)
       .fromTo('.d-fade', { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.82);
-  }, { end: '+=240%' });
+  }, { end: '+=240%', hold: 0 });
   return (
     <section id="ep-scene-08" ref={root} className="ep-scene ep-paper">
       <div className="ep-stage" style={{ background: 'linear-gradient(180deg,#EADFCB,#E0CFB4)' }}>
