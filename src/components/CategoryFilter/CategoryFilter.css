@@ -1,0 +1,9 @@
+.cfilter { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; margin: 0 auto 2.5rem; }
+.cfilter button { display: inline-flex; align-items: center; gap: .45rem; padding: .5rem 1.05rem; font: 500 .92rem 'Inter', sans-serif; color: #5b1520; background: #fffaf0; border: 1px solid rgba(176, 138, 58, .55); border-radius: 999px; cursor: pointer; transition: background .25s, color .25s, transform .25s; }
+.cfilter button:hover { transform: translateY(-1px); background: #f6e7b8; }
+.cfilter button[aria-pressed='true'] { background: #5b1520; color: #f6e7b8; border-color: #5b1520; }
+.cfilter span { font-size: .75rem; opacity: .7; }
+@media (max-width: 640px) {
+  .cfilter { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 0 1rem .4rem; margin-inline: -1rem; scrollbar-width: none; }
+  .cfilter button { flex-shrink: 0; }
+}

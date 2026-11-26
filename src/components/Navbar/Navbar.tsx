@@ -4,7 +4,8 @@ import './Navbar.css';
 
 const links = [
   { href: '/', label: 'Home' },
-  { href: '/#themes', label: 'Explore Themes' },
+  { href: '/#themes', label: 'Website Themes' },
+  { href: '/#cards', label: 'Card Invites' },
   { href: '/#why', label: 'About Us' },
   { href: '/#contact', label: 'Contact' },
 ];

@@ -5,6 +5,7 @@ import ThemeCard from '../../components/ThemeCard/ThemeCard';
 import Mandala from '../../components/common/Mandala';
 import Ornament from '../../components/common/Ornament';
 import { themes } from '../../data/themes';
+import CardInvitesSection from './components/CardInvitesSection';
 import './Home.css';
 
 const features = [
@@ -30,7 +31,7 @@ export default function Home() {
             <p className="hero__lead">Discover beautifully crafted digital wedding invitations inspired by India's timeless traditions. Celebrate your special moments with invitations as unforgettable as your love story.</p>
             <div className="hero__cta">
               <Link to="/#themes" className="btn btn--maroon">Explore Invitation Themes</Link>
-              <Link to="/#why" className="btn btn--ghost">Discover Our Story</Link>
+              <Link to="/#cards" className="btn btn--ghost">Browse Card Invites</Link>
             </div>
           </div>
           <div className="hero__art" aria-hidden="true">
@@ -53,6 +54,8 @@ export default function Home() {
           <div className="themes">{themes.map((t) => <ThemeCard key={t.id} theme={t} />)}</div>
           <p className="themes__soon">More invitation themes are being crafted with care.</p>
         </section>
+
+        <CardInvitesSection />
 
         <section className="sec sec--maroon" id="why">
           <header className="sec__head">

@@ -1,0 +1,14 @@
+.ctile { display: block; color: inherit; text-decoration: none; }
+.ctile__card { position: relative; transition: transform .45s cubic-bezier(.2, .7, .2, 1), filter .45s; }
+.ctile:hover .ctile__card, .ctile:focus-visible .ctile__card { transform: translateY(-8px) rotate(-.6deg); filter: drop-shadow(0 22px 26px rgba(61, 12, 22, .28)); }
+.ctile__badge { position: absolute; top: .7rem; left: .7rem; z-index: 2; padding: .2rem .6rem; font: 600 .7rem/1.4 'Inter', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #3d0c16; background: #f6e7b8; border: 1px solid #d6b25e; border-radius: 999px; }
+.ctile__cta { position: absolute; left: 50%; bottom: 1rem; z-index: 2; padding: .55rem 1.1rem; font: 500 .85rem 'Playfair Display', serif; letter-spacing: .06em; white-space: nowrap; color: #f6e7b8; background: #5b1520; border: 1px solid #d6b25e; opacity: 0; transform: translate(-50%, 8px); transition: opacity .3s, transform .3s; }
+.ctile:hover .ctile__cta, .ctile:focus-visible .ctile__cta { opacity: 1; transform: translate(-50%, 0); }
+.ctile__meta { padding: .9rem .2rem 0; }
+.ctile__meta h3 { margin: 0; font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 600; color: #3a2620; }
+.ctile__meta p { margin: .15rem 0 0; font-size: .95rem; color: #7a5a3a; }
+@media (hover: none) { .ctile__cta { display: none; } }
+
+/* Grid shared by every list of card tiles */
+.ctile-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: clamp(1.5rem, 3vw, 2.4rem) clamp(1rem, 2.5vw, 2rem); }
+@media (max-width: 520px) { .ctile-grid { grid-template-columns: repeat(2, 1fr); gap: 1.4rem .9rem; } }

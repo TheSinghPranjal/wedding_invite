@@ -2,6 +2,7 @@ import { Suspense, useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import Home from './pages/Home/Home';
 import ThemePreview from './pages/ThemePreview/ThemePreview';
+import CardStudio from './pages/CardStudio/CardStudio';
 
 /** Scroll to the #hash target (or top) on navigation. */
 function ScrollManager() {
@@ -24,6 +25,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/themes/:themeId" element={<ThemePreview />} />
+        <Route path="/cards/:cardId" element={<CardStudio />} />
         <Route path="*" element={<Home />} />
       </Routes>
     </Suspense>
